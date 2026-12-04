@@ -8,7 +8,7 @@ if [[ -z "$identity" || "$identity" == "-" ]]; then
     exit 2
 fi
 
-app="$(./scripts/build-app.sh release | tail -n 1)"
+app="$(./scripts/build-app.sh release "${1:-}" | tail -n 1)"
 signature="$(codesign -d --verbose=4 "$app" 2>&1)"
 if ! grep -q '^Authority=Developer ID Application:' <<< "$signature" ||
    ! grep -q 'flags=.*runtime' <<< "$signature" ||
@@ -18,7 +18,8 @@ if ! grep -q '^Authority=Developer ID Application:' <<< "$signature" ||
 fi
 
 version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")"
-archive_base="$PWD/build/Shixpeer-Play-$version"
+arch="$(lipo -archs "$app/Contents/MacOS/ShixpeerPlay")"
+archive_base="$PWD/build/Shixpeer-Play-$version-$arch"
 signed_archive="$archive_base-signed.zip"
 rm -f "$signed_archive"
 ditto -c -k --norsrc --noextattr --noqtn --keepParent "$app" "$signed_archive"
