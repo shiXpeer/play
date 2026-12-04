@@ -43,3 +43,9 @@ Na zrzutach ekranu widać fikcyjne utwory i urządzenia.
 ## Kompilacja ze źródeł
 
 Z Xcode 16 lub nowszym uruchom `swift test` i `./scripts/build-app.sh`. Otwórz `build/Shixpeer Play.app`. Podpisywanie i poświadczenie opisuje [instrukcja wydawania](releasing.md).
+
+## Strona i zasady dystrybucji
+
+[Play na shixpeer.com](https://shixpeer.com/pl/globe/play/)
+
+Każdy może korzystać z Play i udostępniać go w celach niekomercyjnych. Użycie i dystrybucja w celach komercyjnych są zabronione.

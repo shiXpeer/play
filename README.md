@@ -43,3 +43,9 @@ The screenshots are demo views with fictional tracks and devices.
 ## From source
 
 With Xcode 16 or newer, run `swift test` and `./scripts/build-app.sh`. Open `build/Shixpeer Play.app`. See [Release builds](docs/releasing.md) for signing and notarization.
+
+## Website and distribution
+
+[Play on shixpeer.com](https://shixpeer.com/globe/play/)
+
+Anyone may use and share Play for non-commercial purposes. Commercial use and distribution are prohibited.
