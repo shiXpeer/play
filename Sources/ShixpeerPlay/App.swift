@@ -1,6 +1,7 @@
 import AppKit
 import CoreGraphics
 import OSLog
+import ServiceManagement
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -36,6 +37,8 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     @Published var fadeAudio: Bool {
         didSet { defaults.set(fadeAudio, forKey: "fadeAudio") }
     }
+    @Published private(set) var loginItemStatus = SMAppService.mainApp.status
+    @Published private(set) var loginItemError: String?
     @Published private(set) var mediaKeysActive = false
     @Published private(set) var discovered: [Player]? = nil
 
@@ -168,6 +171,32 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
 
     func applicationDidBecomeActive(_ notification: Notification) {
         refreshMediaKeys()
+        loginItemStatus = SMAppService.mainApp.status
+    }
+
+    var launchesAtLogin: Bool {
+        loginItemStatus == .enabled || loginItemStatus == .requiresApproval
+    }
+
+    func setLaunchAtLogin(_ enabled: Bool) {
+        let service = SMAppService.mainApp
+        loginItemStatus = service.status
+        loginItemError = nil
+        guard enabled != launchesAtLogin else { return }
+        defer { loginItemStatus = service.status }
+        do {
+            if enabled {
+                try service.register()
+            } else {
+                try service.unregister()
+            }
+        } catch {
+            loginItemError = error.localizedDescription
+        }
+    }
+
+    func quit() {
+        NSApp.terminate(self)
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
@@ -317,6 +346,7 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     @objc private func openSettings() {
         playback.closeMiniPlayer()
         refreshMediaKeys()
+        loginItemStatus = SMAppService.mainApp.status
         if settings == nil {
             let root = PlayerSettings(model: self) { [weak self] height in
                 DispatchQueue.main.async {

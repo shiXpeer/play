@@ -1,3 +1,4 @@
+import ServiceManagement
 import SwiftUI
 
 struct PlayerAppIcon: View {
@@ -26,11 +27,13 @@ struct PlayerSettings: View {
             VStack(alignment: .leading, spacing: 22) {
                 header
                 if !model.mediaKeysActive { mappingStatus }
+                general
                 playback
                 players
                 if let discovered = model.discovered {
                     discoveredPlayers(discovered)
                 }
+                footer
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 22)
@@ -71,6 +74,42 @@ struct PlayerSettings: View {
         }
         .padding(12)
         .settingsCard()
+    }
+
+    private var general: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            sectionTitle("General")
+            VStack(alignment: .leading, spacing: 0) {
+                toggleRow("Launch at Login", icon: "power",
+                          value: Binding(get: { model.launchesAtLogin }, set: model.setLaunchAtLogin))
+                if model.loginItemStatus == .requiresApproval {
+                    Button("Open Login Items", action: SMAppService.openSystemSettingsLoginItems)
+                        .buttonStyle(.link)
+                        .help("Approve Shixpeer Play in macOS Login Items.")
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 9)
+                }
+                if let error = model.loginItemError {
+                    Text(error)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 9)
+                }
+            }
+            .settingsCard()
+        }
+    }
+
+    private var footer: some View {
+        VStack(alignment: .trailing, spacing: 10) {
+            Divider()
+            Button(action: model.quit) {
+                Label("Exit", systemImage: "rectangle.portrait.and.arrow.right")
+            }
+            .help("Quit Shixpeer Play")
+        }
     }
 
     private var playback: some View {
