@@ -14,7 +14,7 @@ macOS 14 or later. Signed and notarized. Unzip the download, move **Shixpeer Pla
 
 Click the menu bar icon to see what’s playing, control playback or switch players. The optional track banner shows the title, artist, artwork and total duration when the player provides them.
 
-![Mini player with a demo track and the player picker open](docs/screenshots/mini-player.png)
+![Mini player below the macOS menu bar with a demo track](docs/screenshots/mini-player.png)
 
 ## Set it up once
 

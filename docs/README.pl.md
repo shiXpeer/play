@@ -14,7 +14,7 @@ Wymagany macOS 14 lub nowszy. Obie wersje są podpisane i poświadczone przez Ap
 
 Kliknij ikonę na pasku menu, żeby zobaczyć utwór, sterować odtwarzaniem albo zmienić odtwarzacz. Opcjonalny baner pokazuje tytuł, wykonawcę, okładkę i długość utworu, jeśli odtwarzacz udostępnia te dane.
 
-![Miniodtwarzacz z przykładowym utworem i otwartą listą odtwarzaczy](screenshots/mini-player.png)
+![Miniodtwarzacz pod paskiem menu macOS z przykładowym utworem](screenshots/mini-player.png)
 
 ## Ustaw raz
 
