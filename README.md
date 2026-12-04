@@ -1,88 +1,45 @@
 # Shixpeer Play
 
-A native macOS menu bar app that directs Play/Pause, Previous and Next to one selected player.
+English · [Українська](docs/README.uk.md) · [Polski](docs/README.pl.md)
 
-## Build and run
+**One set of media keys. The player you choose.**
 
-Requires macOS 14 or later and the Xcode 16 or later command-line toolchain. The Swift package uses only system frameworks.
+You’re listening to music, then a browser tab plays a clip. The next time you press Play/Pause, your Mac may control that tab instead. Shixpeer Play lets you pick which app gets the keyboard’s Play/Pause, Previous and Next keys. Apple Music is selected when you first open it.
 
-```sh
-./scripts/build-app.sh
-open "build/Shixpeer Play.app"
-```
+[Download for Apple Silicon](https://github.com/shiXpeer/play/releases/latest/download/Shixpeer-Play-arm64.zip) · [Download for Intel](https://github.com/shiXpeer/play/releases/latest/download/Shixpeer-Play-x86_64.zip)
 
-Click the Shixpeer Play mark in the menu bar to open the mini player. Use its gear button for Settings, or right-click the mark to open the app menu. Shixpeer Play registers F18–F20 and uses the keyboard service to map media buttons to those hotkeys. Key remapping itself does not request Accessibility, Input Monitoring, or System & App Protection Override. macOS can ask for Automation the first time you control a scriptable player. If a keyboard reconnects while the app is running, reopen Settings to refresh the mapping.
+macOS 14 or later. Signed and notarized. Unzip the download, move **Shixpeer Play.app** to **Applications**, and open it. Look for its icon in the menu bar.
 
-Apple Music is selected initially. Use **Find Installed Players** to discover known players and add them individually, or **Add App…** to pick an application bundle. Choose which player receives the media keys. Pressing Play/Pause when that player is closed opens it and sends Play. Previous and Next act on a running player. If Music has no track available to play, Shixpeer Play shows a brief message to choose one in Music. Status messages are available even when track banners are disabled.
+## The player is one click away
 
-The menu bar icon reflects the selected player’s playback state when available. Apple Music and Spotify report changes made directly in the player. **Fade audio on play and pause** applies a short volume ramp in Apple Music and Spotify when pausing or resuming a loaded track, then restores the player’s volume.
+Click the menu bar icon to see what’s playing, control playback or switch players. The optional track banner shows the title, artist, artwork and total duration when the player provides them.
 
-**Show mini player on media key presses** controls automatic display. The card starts fading in immediately, updates the track title, artist, artwork and total duration as data arrives, and stays open while hovered. It stays visible when switching Spaces and dismisses on outside clicks or when another app becomes active on the same Space. Its fade animations respect Reduce Motion. The transport controls use the same commands as the media keys. Clicking the menu bar mark can open the card even when automatic display is off. When you have added multiple players, click the player name in the mini player to open a floating picker and choose which app receives media keys. The mini player and picker use translucent backgrounds that blur the windows behind them. They respect Reduce Transparency.
+![Mini player with a demo track and the player picker open](docs/screenshots/mini-player.png)
 
-## Compatibility
+## Set it up once
 
-| Target | Playback | Track banner |
-| --- | --- | --- |
-| Apple Music | Apple Events | Title, artist, time, artwork when exposed by Music |
-| Spotify | Apple Events | Title, artist, time, artwork when available from Spotify's image CDN |
-| VLC | Apple Events | Title and time from VLC's scripting dictionary |
-| Safari | MediaRemote for an existing Safari Now Playing session | Unavailable |
-| Other apps | Unavailable | Unavailable |
+Open Settings from the mini player’s gear icon. Use **Find Installed Players** or **Add App…** to add an app, then select it. Pressing Play/Pause can open a supported player that’s closed and resume playback if it has something queued.
 
-Unsupported apps can be added to the player list. Shixpeer Play shows their compatibility status in Settings and the mini player. Keyboard media buttons and Bluetooth headset controls may follow different paths. Shixpeer Play releases its mappings when the screen locks or the session becomes inactive, and reapplies them when you return to your session. While locked, macOS handles media keys. The original mappings are also restored when the app quits normally. If the app is force-quit, relaunch it and use Quit to remove its mappings. Playback on a cold launch depends on the player having media available to resume.
+It’s a small native app that waits for key presses. It doesn’t constantly poll your players. Keyboard control needs no Accessibility, Input Monitoring or System & App Protection Override. macOS may ask for **Automation** when you first control Apple Music, Spotify or VLC.
 
-### Apple Music AirPlay
+![Settings with demo players and playback options](docs/screenshots/settings.png)
 
-With Apple Music selected, use the AirPlay button in the mini player to view Music’s available outputs, select multiple speakers, and set each selected output’s volume. Shixpeer Play sends these commands to Music through Automation. Apple Music handles the audio stream and synchronization. The System Output row displays the current macOS output, including Bluetooth headphones.
+## Apple Music and AirPlay
 
-### Safari
+Open AirPlay from the mini player to choose one or more Apple Music outputs and set their volumes individually. Apple Music and Spotify also support an optional short fade when you pause or resume a track.
 
-Play a video in Safari to establish a Now Playing session. Shixpeer Play sends commands only when the local session resolves to Safari. This route uses a private macOS framework and may change with macOS updates. It does not use System & App Protection Override.
+![AirPlay with fictional speakers and individual volume controls](docs/screenshots/airplay.png)
 
-## Source layout
+| App | What works |
+| --- | --- |
+| Apple Music | Playback, track details, volume fades and AirPlay |
+| Spotify | Playback, track details and volume fades |
+| VLC | Playback and basic track details |
+| Safari | Playback controls when Safari is already the current macOS Now Playing source |
+| Other apps | Can be added to the list. Playback support is shown in Settings. |
 
-- `App.swift` owns the lifecycle, persisted player list, status icon and settings window.
-- `PlaybackController.swift` runs playback requests and updates the track banner.
-- `MediaKeys.swift` manages HID mappings and registers global hotkeys.
-- `Players.swift` defines the persisted player model and discovery catalog.
-- `PlayerConnection.swift` sends playback commands, reads track data and fades volume.
-- `MusicAirPlay.swift` contains Music’s AirPlay commands and output controls.
-- `PlayerSettings.swift` and `TrackBanner.swift` implement the UI.
-- `Resources/` and `scripts/build-app.sh` assemble and sign the macOS bundle.
+The screenshots are demo views with fictional tracks and devices.
 
-The app waits for key events on the main run loop. Apple Events run on a serial background queue. Track data is fetched after relevant actions when the banner is enabled. There is no recurring background polling. Spotify artwork is the only outbound network request made by this app.
+## From source
 
-## Verification
-
-Run `swift test` for the event codes, fade recovery, duration units and playback polling decisions.
-
-### Manual checks
-
-1. On a fresh profile, check that only Apple Music appears. Add an installed player through discovery and another through the application picker. Reopen settings and confirm the selection persists after relaunch.
-2. With Apple Music closed and a resumable queue available, press the physical Play/Pause key. Confirm Music opens and starts playing once. With browser audio active, confirm a subsequent press goes only to Music.
-3. Press Previous and Next and check the title, artist, artwork and time against the actual track. Confirm the card closes after about four seconds and stays hidden on pause or when disabled in Settings.
-4. With no current track in Music, press Play and check for the message to choose a song.
-5. Repeat on each supported macOS version and test a Bluetooth keyboard separately if relevant.
-
-## Release outside the Mac App Store
-
-Local builds use ad-hoc signing by default. To prepare a release, set
-`SHIXPEER_CODESIGN_IDENTITY` to a Developer ID Application identity and set
-`SHIXPEER_NOTARY_PROFILE` to a Keychain profile configured with
-`xcrun notarytool store-credentials`.
-
-```sh
-export SHIXPEER_CODESIGN_IDENTITY='Developer ID Application: Your Name (TEAMID)'
-export SHIXPEER_NOTARY_PROFILE='shixpeer-play'
-./scripts/release.sh
-```
-
-The script verifies the signature and secure timestamp, submits the app to
-Apple, staples the accepted ticket, then checks the result with Gatekeeper.
-Publish the resulting `build/Shixpeer-Play-<version>.zip`. If no notary profile
-is supplied, the script produces a `-signed.zip` archive for notarization.
-The build uses the host architecture and targets macOS 14 or later.
-
-The bundle icon appears in Finder and when the app is pinned to the Dock.
-Shixpeer Play runs as a menu bar utility. Choose a repository license before
-publishing the source code.
+With Xcode 16 or newer, run `swift test` and `./scripts/build-app.sh`. Open `build/Shixpeer Play.app`. See [Release builds](docs/releasing.md) for signing and notarization.
