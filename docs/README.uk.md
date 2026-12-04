@@ -22,7 +22,7 @@
 
 Це невелика нативна програма, яка чекає на натискання клавіш і не опитує плеєри постійно. Для медіаклавіш не потрібні дозволи Accessibility, Input Monitoring або System & App Protection Override. Під час першого керування Apple Music, Spotify або VLC macOS може попросити дозвіл **Automation**.
 
-![Налаштування з демонстраційним списком плеєрів](screenshots/settings.png)
+![Налаштування з демонстраційним списком плеєрів](screenshots/settings-desktop.png)
 
 ## Apple Music і AirPlay
 

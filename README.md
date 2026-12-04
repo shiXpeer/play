@@ -22,7 +22,7 @@ Open Settings from the mini player’s gear icon. Use **Find Installed Players**
 
 It’s a small native app that waits for key presses. It doesn’t constantly poll your players. Keyboard control needs no Accessibility, Input Monitoring or System & App Protection Override. macOS may ask for **Automation** when you first control Apple Music, Spotify or VLC.
 
-![Settings with demo players and playback options](docs/screenshots/settings.png)
+![Settings with demo players and playback options](docs/screenshots/settings-desktop.png)
 
 ## Apple Music and AirPlay
 

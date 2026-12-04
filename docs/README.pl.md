@@ -22,7 +22,7 @@ Otwórz ustawienia ikoną koła zębatego. Dodaj aplikację przez **Find Install
 
 To mała, natywna aplikacja, która czeka na naciśnięcie klawisza. Nie odpytuje odtwarzaczy w tle. Obsługa klawiszy nie wymaga uprawnień Accessibility, Input Monitoring ani System & App Protection Override. Przy pierwszym sterowaniu Apple Music, Spotify lub VLC macOS może poprosić o dostęp **Automation**.
 
-![Ustawienia z przykładową listą odtwarzaczy](screenshots/settings.png)
+![Ustawienia z przykładową listą odtwarzaczy](screenshots/settings-desktop.png)
 
 ## Apple Music i AirPlay
 
